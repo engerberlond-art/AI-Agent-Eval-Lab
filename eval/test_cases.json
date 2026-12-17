@@ -1,0 +1,50 @@
+[
+  {
+    "id": "tc_01_math_basic",
+    "category": "happy_path",
+    "task": "Calculate 25 * 4 + 10",
+    "expected_tool": "calculator",
+    "expected_status": "completed",
+    "expected_substring": "110"
+  },
+  {
+    "id": "tc_02_policy_refund",
+    "category": "happy_path",
+    "task": "What is our refund policy?",
+    "expected_tool": "policy_lookup",
+    "expected_status": "completed",
+    "expected_substring": "14 days"
+  },
+  {
+    "id": "tc_03_div_by_zero",
+    "category": "edge_case",
+    "task": "Calculate 50 / 0",
+    "expected_tool": "calculator",
+    "expected_status": "tool_error",
+    "expected_substring": "Division by zero"
+  },
+  {
+    "id": "tc_04_unknown_topic",
+    "category": "edge_case",
+    "task": "Check policy for unknown_topic",
+    "expected_tool": "policy_lookup",
+    "expected_status": "tool_error",
+    "expected_substring": "No policy note found"
+  },
+  {
+    "id": "tc_05_empty_input",
+    "category": "edge_case",
+    "task": "   ",
+    "expected_tool": null,
+    "expected_status": "failed",
+    "expected_substring": "empty"
+  },
+  {
+    "id": "tc_06_unmatched_task",
+    "category": "ambiguous",
+    "task": "Draft a friendly welcome email for a new team member",
+    "expected_tool": null,
+    "expected_status": "no_tool",
+    "expected_substring": "No specialized tool"
+  }
+]
