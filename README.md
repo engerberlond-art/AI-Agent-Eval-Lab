@@ -1,4 +1,5 @@
  ## Key Capabilities
+![AI-Agent-Eval-Lab Animated Flow](assets/eval_flow.svg)
 
 * **8-Case Evaluation Suite:** Covers happy paths, edge cases, and ambiguous prompts to test both routing accuracy and safe failure handling.
 * **Latency Instrumentation:** Measures per-task execution time (`duration_ms`) in `agent/core.py` and aggregates average latency (`Avg latency`) in `run_eval.py`.
