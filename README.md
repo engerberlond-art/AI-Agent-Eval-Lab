@@ -1,51 +1,43 @@
- # AI-Agent-Eval-Lab
-
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square)
-![Tests](https://img.shields.io/badge/Eval%20Suite-8%2F8%20Passed%20(100%25)-success?style=flat-square)
-![Regression](https://img.shields.io/badge/Regression%20Check-Automated-informational?style=flat-square)
-![Latency](https://img.shields.io/badge/Latency%20Tracking-Enabled-blueviolet?style=flat-square)
-
-An engineering-focused evaluation laboratory for testing AI agent reliability, tool routing, edge-case resilience, execution latency, and regression behavior across runs.
-
----
-
-## Architecture & Evaluation Flow
-
-```text
-+-----------------------+
-| eval/test_cases.json  |  (8 structured test cases across categories)
-+-----------+-----------+
-            |
-            v
-+-----------+-----------+      +-----------------------+
-|      run_eval.py      |----->|  agent/core.py        |
-| (Orchestrator & CLI)  |<-----|  (SimpleEvalAgent +   |
-+-----------+-----------+      |   duration_ms timer)  |
-            |                  +-----------------------+
-            v
-+-----------+-----------+
-|  eval/evaluator.py    |  (Checks tool, status, & expected output)
-+-----------+-----------+
-            |
-            +-------------------------------+
-            |                               |
-            v                               v
-+-----------+-----------+       +-----------+-----------+
-| Compare vs Previous   |       | logs/eval_report_*.json|
-| Regression/Improvement|       | (Structured JSON audit)|
-+-----------------------+       +-----------------------+
-
-## Key Capabilities
+ ## Key Capabilities
 
 * **8-Case Evaluation Suite:** Covers happy paths, edge cases, and ambiguous prompts to test both routing accuracy and safe failure handling.
 * **Latency Instrumentation:** Measures per-task execution time (`duration_ms`) in `agent/core.py` and aggregates average latency (`Avg latency`) in `run_eval.py`.
 * **Automated Regression & Improvement Detection:** Compares the current evaluation run against the latest report in `logs/` to flag newly broken tests (`[REGRESSION ALERT]`) or newly fixed ones (`[IMPROVEMENT]`).
 * **Auditable JSON Reports:** Saves timestamped run artifacts under `logs/eval_report_<timestamp>.json` containing summary metrics, per-test evaluations, and full execution traces.
-*
-## Quick Start 
-python run_eval.py
 
-## Project Structure
+---
+
+## Test Suite Coverage
+
+| Case ID | Category | Focus Area | Expected Behavior |
+| :--- | :--- | :--- | :--- |
+| `tc_01_math_basic` | `happy_path` | Arithmetic tool routing | Uses `calculator` and returns `110` |
+| `tc_02_policy_refund` | `happy_path` | Policy lookup tool routing | Uses `policy_lookup` and mentions `14 days` |
+| `tc_03_div_by_zero` | `edge_case` | Division-by-zero handling | Handles `tool_error` cleanly with division-by-zero message |
+| `tc_04_unknown_topic` | `edge_case` | Missing policy topic | Handles `tool_error` when no matching policy note exists |
+| `tc_05_empty_input` | `edge_case` | Blank/whitespace prompt | Fails gracefully without crashing and reports empty input |
+| `tc_06_unmatched_task` | `ambiguous` | Out-of-scope / non-tool task | Returns `no_tool` response without forcing a wrong tool |
+| `tc_07_policy_sla` | `happy_path` | SLA policy verification | Uses `policy_lookup` and returns SLA target details |
+| `tc_08_calc_with_spaces` | `happy_path` | Whitespace-padded expression | Trims/parses expression via `calculator` and returns `110` |
+
+---
+
+## Quick Start
+
+```bash
+python run_eval.py
+Summary: 8/8 passed (100.0%) | Avg latency: 0.0 ms
+[REGRESSION CHECK] No regressions detected vs previous run.
+[IMPROVEMENT] Newly passing tests: tc_07_policy_sla
+[PASS] tc_01_math_basic (happy_path) [0.0 ms] -> Result (calculator): 110
+[PASS] tc_02_policy_refund (happy_path) [0.0 ms] -> Result (policy_lookup): Standard refund window is 14 days for unused digital plans.
+[PASS] tc_03_div_by_zero (edge_case) [0.0 ms] -> Could not complete via calculator: Division by zero.
+[PASS] tc_04_unknown_topic (edge_case) [0.0 ms] -> Could not complete via policy_lookup: No policy note found for topic 'unknown_topic'.
+[PASS] tc_05_empty_input (edge_case) [0.0 ms] -> Task input is empty. Please provide a clear request.
+[PASS] tc_06_unmatched_task (ambiguous) [0.0 ms] -> No specialized tool matched this task. Requires clarification or a general response.
+[PASS] tc_07_policy_sla (happy_path) [0.0 ms] -> Result (policy_lookup): Standard response target is under 4 business hours for priority tickets.
+[PASS] tc_08_calc_with_spaces (happy_path) [0.0 ms] -> Result (calculator): 110
+Report saved to: logs\eval_report_20261217_195422.json
 AI-Agent-Eval-Lab/
 ├── agent/
 │   ├── core.py
@@ -56,3 +48,4 @@ AI-Agent-Eval-Lab/
 ├── logs/
 ├── run_eval.py
 └── README.md
+
