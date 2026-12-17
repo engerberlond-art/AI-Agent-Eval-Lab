@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="100%" height="auto">
+<defs>
+<linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#0d1117"/>
+<stop offset="100%" stop-color="#161b22"/>
+</linearGradient>
+<style>
+.title{font:700 18px Arial,sans-serif;fill:#f0f6fc}
+.sub{font:500 12px Arial,sans-serif;fill:#8b949e}
+.box-title{font:700 13px Arial,sans-serif;fill:#ffffff}
+.box-sub{font:400 11px Arial,sans-serif;fill:#d0d7de}
+.badge-txt{font:700 12px Arial,sans-serif;fill:#ffffff}
+.flow-line{stroke:#58a6ff;stroke-width:2.5;stroke-dasharray:6 6;fill:none;animation:dash 1.4s linear infinite}
+.pulse-node{animation:pulse 2.2s ease-in-out infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.72}}
+</style>
+</defs>
+<rect width="920" height="260" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+<text x="28" y="36" class="title">AI-Agent-Eval-Lab - Live Evaluation Pipeline</text>
+<text x="28" y="56" class="sub">Tool Routing - Edge Cases - Latency - Regression and Improvement Check</text>
+<rect x="28" y="88" width="160" height="74" rx="10" fill="#1f2937" stroke="#388bfd" stroke-width="1.5"/>
+<text x="108" y="116" text-anchor="middle" class="box-title">1. Test Cases</text>
+<text x="108" y="136" text-anchor="middle" class="box-sub">eval/test_cases.json</text>
+<text x="108" y="152" text-anchor="middle" class="box-sub">8 Cases Suite</text>
+<line x1="188" y1="125" x2="236" y2="125" class="flow-line"/>
+<rect x="236" y="88" width="175" height="74" rx="10" fill="#1e293b" stroke="#a371f7" stroke-width="1.5"/>
+<text x="323" y="116" text-anchor="middle" class="box-title">2. Orchestrator + Agent</text>
+<text x="323" y="136" text-anchor="middle" class="box-sub">run_eval.py + core.py</text>
+<text x="323" y="152" text-anchor="middle" class="box-sub">SimpleEvalAgent</text>
+<line x1="411" y1="125" x2="459" y2="125" class="flow-line"/>
+<rect x="459" y="88" width="175" height="74" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="546" y="116" text-anchor="middle" class="box-title">3. Evaluator + Diff</text>
+<text x="546" y="136" text-anchor="middle" class="box-sub">eval/evaluator.py</text>
+<text x="546" y="152" text-anchor="middle" class="box-sub">Regression Check</text>
+<line x1="634" y1="125" x2="682" y2="125" class="flow-line"/>
+<g class="pulse-node">
+<rect x="682" y="88" width="210" height="74" rx="10" fill="#0f291e" stroke="#2ea043" stroke-width="2"/>
+<text x="787" y="116" text-anchor="middle" class="box-title">4. Report + Status</text>
+<text x="787" y="136" text-anchor="middle" class="box-sub">logs/eval_report_*.json</text>
+<text x="787" y="152" text-anchor="middle" class="box-sub">8/8 Passed (100.0%)</text>
+</g>
+<rect x="28" y="192" width="205" height="34" rx="17" fill="#1f6feb"/>
+<text x="130" y="214" text-anchor="middle" class="badge-txt">Test Suite: 8/8 (100%)</text>
+<rect x="248" y="192" width="215" height="34" rx="17" fill="#8957e5"/>
+<text x="355" y="214" text-anchor="middle" class="badge-txt">Latency: perf_counter</text>
+<rect x="478" y="192" width="210" height="34" rx="17" fill="#238636"/>
+<text x="583" y="214" text-anchor="middle" class="badge-txt">Regression: Automated</text>
+<rect x="703" y="192" width="189" height="34" rx="17" fill="#30363d" stroke="#8b949e"/>
+<text x="797" y="214" text-anchor="middle" class="badge-txt">JSON Audit Logs</text>
+</svg>
