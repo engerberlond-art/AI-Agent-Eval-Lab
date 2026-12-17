@@ -48,4 +48,4 @@ AI-Agent-Eval-Lab/
 ├── logs/
 ├── run_eval.py
 └── README.md
-a![AI-Agent-Eval-Lab Animated Flow](assets/eval_flow.svg)
+ 
