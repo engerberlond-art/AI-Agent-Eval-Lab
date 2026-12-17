@@ -31,16 +31,21 @@ class SimpleEvalAgent:
         trace: List[Dict[str, Any]] = []
         started_at = datetime.now(timezone.utc).isoformat()
 
-        if not task or not task.strip():
+            if not task or not task.strip():
+            final_answer = "Task input is empty. Please provide a clear request."
+            trace.append({"step": 1, "action": "plan", "selected_tool": None, "tool_input": task})
+            trace.append({"step": 2, "action": "finalize", "status": "failed", "final_answer": final_answer})
             return {
                 "agent": self.name,
                 "task": task,
                 "status": "failed",
-                "final_answer": "Task input is empty. Please provide a clear request.",
+                "final_answer": final_answer,
                 "tool_used": None,
                 "tool_success": False,
                 "started_at": started_at,
                 "trace": trace,
+            }
+
             }
 
         tool_name, tool_input = self._plan_tool(task)
