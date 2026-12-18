@@ -1,55 +1,66 @@
- ## Key Capabilities
-![AI-Agent-Eval-Lab Animated Flow](assets/eval_flow.svg)
+ # AI-Agent-Eval-Lab
 
-* **8-Case Evaluation Suite:** Covers happy paths, edge cases, and ambiguous prompts to test both routing accuracy and safe failure handling.
-* **Latency Instrumentation:** Measures per-task execution time (`duration_ms`) in `agent/core.py` and aggregates average latency (`Avg latency`) in `run_eval.py`.
-* **Automated Regression & Improvement Detection:** Compares the current evaluation run against the latest report in `logs/` to flag newly broken tests (`[REGRESSION ALERT]`) or newly fixed ones (`[IMPROVEMENT]`).
-* **Auditable JSON Reports:** Saves timestamped run artifacts under `logs/eval_report_<timestamp>.json` containing summary metrics, per-test evaluations, and full execution traces.
+## Key Capabilities
 
----
+![AI-Agent-Eval-Lab - Live Evaluation Pipeline](assets/pipeline.svg)
+
+- **8-Case Evaluation Suite:** Covers happy paths, edge cases, and ambiguous prompts to test both routing accuracy and safe failure handling.
+- **Latency Instrumentation:** Measures per-task execution time (`duration_ms`) in `agent/core.py` and aggregates average latency (`Avg Latency`) in `run_eval.py`.
+- **Automated Regression & Improvement Detection:** Compares the current evaluation run against the latest report in `logs/` to flag newly broken tests (`[REGRESSION ALERT]`) or newly fixed ones (`[IMPROVEMENT]`).
+- **Auditable JSON Reports:** Saves timestamped run artifacts under `logs/eval_report_<timestamp>.json` containing summary metrics, per-test evaluations, and full execution traces.
 
 ## Test Suite Coverage
 
 | Case ID | Category | Focus Area | Expected Behavior |
 | :--- | :--- | :--- | :--- |
 | `tc_01_math_basic` | `happy_path` | Arithmetic tool routing | Uses `calculator` and returns `110` |
-| `tc_02_policy_refund` | `happy_path` | Policy lookup tool routing | Uses `policy_lookup` and mentions `14 days` |
-| `tc_03_div_by_zero` | `edge_case` | Division-by-zero handling | Handles `tool_error` cleanly with division-by-zero message |
+| `tc_02_policy_refund` | `happy_path` | Policy lookup tool routing | Uses `policy_lookup` and mentions `14` days |
+| `tc_03_div_by_zero` | `edge_case` | Division-by-zero handling | Handles `tool_error` clearly with division-by-zero message |
 | `tc_04_unknown_topic` | `edge_case` | Missing policy topic | Handles `tool_error` when no matching policy note exists |
 | `tc_05_empty_input` | `edge_case` | Blank/whitespace prompt | Fails gracefully without crashing and reports empty input |
 | `tc_06_unmatched_task` | `ambiguous` | Out-of-scope / non-tool task | Returns `no_tool` response without forcing a wrong tool |
 | `tc_07_policy_sla` | `happy_path` | SLA policy verification | Uses `policy_lookup` and returns SLA target details |
 | `tc_08_calc_with_spaces` | `happy_path` | Whitespace-padded expression | Trims/parses expression via `calculator` and returns `110` |
 
----
-
 ## Quick Start
 
-```bash
-python run_eval.py
-Summary: 8/8 passed (100.0%) | Avg latency: 0.0 ms
-[REGRESSION CHECK] No regressions detected vs previous run.
-[IMPROVEMENT] Newly passing tests: tc_07_policy_sla
-[PASS] tc_01_math_basic (happy_path) [0.0 ms] -> Result (calculator): 110
-[PASS] tc_02_policy_refund (happy_path) [0.0 ms] -> Result (policy_lookup): Standard refund window is 14 days for unused digital plans.
-[PASS] tc_03_div_by_zero (edge_case) [0.0 ms] -> Could not complete via calculator: Division by zero.
-[PASS] tc_04_unknown_topic (edge_case) [0.0 ms] -> Could not complete via policy_lookup: No policy note found for topic 'unknown_topic'.
-[PASS] tc_05_empty_input (edge_case) [0.0 ms] -> Task input is empty. Please provide a clear request.
-[PASS] tc_06_unmatched_task (ambiguous) [0.0 ms] -> No specialized tool matched this task. Requires clarification or a general response.
-[PASS] tc_07_policy_sla (happy_path) [0.0 ms] -> Result (policy_lookup): Standard response target is under 4 business hours for priority tickets.
-[PASS] tc_08_calc_with_spaces (happy_path) [0.0 ms] -> Result (calculator): 110
-Report saved to: logs\eval_report_20261217_195422.json
+```text
 AI-Agent-Eval-Lab/
 ├── agent/
 │   ├── core.py
 │   └── tools.py
+├── assets/
+│   └── pipeline.svg
 ├── eval/
 │   ├── evaluator.py
+│   ├── production_scenarios.json
 │   └── test_cases.json
 ├── logs/
+├── README.md
+├── requirements.txt
 ├── run_eval.py
-└── README.md
- 
+└── run_production_eval.py
+```
+
+```bash
+python run_eval.py
+```
+
+```text
+Summary: 8/8 passed (100.0%) | Avg Latency: 0.0 ms
+[REGRESSION CHECK] No regressions detected vs previous run.
+[IMPROVEMENT] Newly passing tests: tc_07_policy_sla
+[PASS] tc_01_math_basic (happy_path) [0.0 ms] -> Result (calculator): 110
+[PASS] tc_02_policy_refund (happy_path) [0.0 ms] -> Result (policy_lookup): Standard refund window is 14 days.
+[PASS] tc_03_div_by_zero (edge_case) [0.0 ms] -> Could not complete via calculator: Division by zero.
+[PASS] tc_04_unknown_topic (edge_case) [0.0 ms] -> Could not complete via policy_lookup: No policy note exists
+[PASS] tc_05_empty_input (edge_case) [0.0 ms] -> Task input is empty. Please provide a clear request.
+[PASS] tc_06_unmatched_task (ambiguous) [0.0 ms] -> No specialized tool matched this task. Requires clar
+[PASS] tc_07_policy_sla (happy_path) [0.0 ms] -> Result (policy_lookup): Standard response target is unc
+[PASS] tc_08_calc_with_spaces (happy_path) [0.0 ms] -> Result (calculator): 110
+Report saved to: logs\eval_report_20261217_195422.json
+```
+
 ## Production Simulation Layer
 
 In addition to the baseline evaluation suite (`run_eval.py`), `run_production_eval.py` simulates production constraints using scenarios defined in `eval/production_scenarios.json` and writes a summary report to `eval/production_report.json`.
@@ -58,6 +69,7 @@ In addition to the baseline evaluation suite (`run_eval.py`), `run_production_ev
 - **Fault Injection & Retries:** Simulates transient tool failures with bounded retry counts and fallback routing.
 - **Latency SLAs & Percentiles:** Measures real elapsed execution time and reports `avg`, `p50`, and `p95` latencies.
 - **Ambiguity Handling:** Verifies safe clarification requests on underspecified prompts.
+
 ```bash
 python run_production_eval.py
 ```
