@@ -50,3 +50,14 @@ AI-Agent-Eval-Lab/
 ├── run_eval.py
 └── README.md
  
+## Production Simulation Layer
+
+In addition to the baseline evaluation suite (`run_eval.py`), `run_production_eval.py` simulates production constraints using scenarios defined in `eval/production_scenarios.json` and writes a summary report to `eval/production_report.json`.
+
+- **Persona & RBAC Guards:** Enforces role-based permissions (`guest`, `standard_customer`, `support_agent`, `enterprise_admin`) and refund ceilings.
+- **Fault Injection & Retries:** Simulates transient tool failures with bounded retry counts and fallback routing.
+- **Latency SLAs & Percentiles:** Measures real elapsed execution time and reports `avg`, `p50`, and `p95` latencies.
+- **Ambiguity Handling:** Verifies safe clarification requests on underspecified prompts.
+
+```bash
+python run_production_eval.py
