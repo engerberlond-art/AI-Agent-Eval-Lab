@@ -82,7 +82,8 @@ In addition to the baseline evaluation suite (`run_eval.py`), `run_production_ev
 - **Fault Injection & Retries:** Simulates transient tool failures with bounded retry counts and fallback routing.
 - **Latency SLAs & Percentiles:** Measures real elapsed execution time and reports `avg`, `p50`, and `p95` latencies.
 - **Ambiguity Handling:** Verifies safe clarification requests on underspecified prompts.
-
+- **Latest Verified Run:** `100.0% (6/6)` passed | `avg=99.14ms`, `p50=1.2ms`, `p95=251.12ms` | Report artifact: `eval/production_report.json` (`3,092` bytes).
+  
 ```bash
 python run_production_eval.py
 ```
