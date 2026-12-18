@@ -1,8 +1,21 @@
  # AI-Agent-Eval-Lab
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](#)
+[![Baseline Suite](https://img.shields.io/badge/Baseline-8%2F8%20Passed-2ea44f)](#test-suite-coverage)
+[![Production Layer](https://img.shields.io/badge/Simulation-RBAC%20%7C%20SLA%20%7C%20Retries-0f766e)](#production-simulation-layer)
+[![Audit Logs](https://img.shields.io/badge/Reports-JSON%20Traceable-6366f1)](#key-capabilities)
+
 ## Key Capabilities
 
-![AI-Agent-Eval-Lab - Live Evaluation Pipeline](assets/pipeline.svg)
+![AI-Agent-Eval-Lab - Live Evaluation Pipeline](assets/eval_flow.svg)
+
+```mermaid
+flowchart LR
+    A[Scenarios JSON] --> B[RBAC & Policy Guard]
+    B --> C[Tool Call + Retry/Timeout]
+    C --> D[p50 / p95 Latency]
+    D --> E[production_report.json]
+```
 
 - **8-Case Evaluation Suite:** Covers happy paths, edge cases, and ambiguous prompts to test both routing accuracy and safe failure handling.
 - **Latency Instrumentation:** Measures per-task execution time (`duration_ms`) in `agent/core.py` and aggregates average latency (`Avg Latency`) in `run_eval.py`.
@@ -30,7 +43,7 @@ AI-Agent-Eval-Lab/
 │   ├── core.py
 │   └── tools.py
 ├── assets/
-│   └── pipeline.svg
+│   └── eval_flow.svg
 ├── eval/
 │   ├── evaluator.py
 │   ├── production_scenarios.json
@@ -67,9 +80,5 @@ In addition to the baseline evaluation suite (`run_eval.py`), `run_production_ev
 
 - **Persona & RBAC Guards:** Enforces role-based permissions (`guest`, `standard_customer`, `support_agent`, `enterprise_admin`) and refund ceilings.
 - **Fault Injection & Retries:** Simulates transient tool failures with bounded retry counts and fallback routing.
-- **Latency SLAs & Percentiles:** Measures real elapsed execution time and reports `avg`, `p50`, and `p95` latencies.
-- **Ambiguity Handling:** Verifies safe clarification requests on underspecified prompts.
-
-```bash
-python run_production_eval.py
-```
+- **Latency SLAs & Percentiles:** Measures real
+- 
