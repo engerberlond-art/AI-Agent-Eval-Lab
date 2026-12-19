@@ -1,3 +1,4 @@
 # Core evaluation harness relies on the Python standard library (Python 3.10+ recommended).
 # Optional packages for future extensions (e.g., unit tests or live LLM SDKs):
 # pytest>=8.0.0
+e2b-code-interpreter
