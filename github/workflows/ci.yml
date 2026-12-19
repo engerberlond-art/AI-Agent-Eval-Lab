@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Syntax check
+        run: python -m py_compile run_eval.py run_production_eval.py eval/sandbox_runner.py
+
+      - name: Run baseline evaluation
+        run: python run_eval.py
+
+      - name: Run production evaluation simulation
+        run: python run_production_eval.py
+
+      - name: E2B sandbox smoke check (push only)
+        if: ${{ github.event_name == 'push' && secrets.E2B_API_KEY != '' }}
+        env:
+          E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
+        run: python -m eval.sandbox_runner
