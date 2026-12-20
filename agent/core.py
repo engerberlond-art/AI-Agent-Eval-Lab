@@ -148,7 +148,7 @@ class SimpleEvalAgent:
             elif output.get("result") is None and not output.get("answer"):
                 is_err = True
                 err_msg = "Tool returned empty result."
-               elif isinstance(output, str):
+            elif isinstance(output, str):
             lower_out = output.lower()
             if (
                 tool_name == "policy_lookup"
