@@ -90,6 +90,10 @@ To test client-specific cases, open `eval/production_scenarios.json`, append a n
 ```bash
 python run_production_eval.py
 ```
+
+## Architecture & End-to-End Flow
+
+```mermaid
 flowchart TB
     subgraph CI_CD["CI/CD & Secrets (.github/workflows/)"]
         PUSH["Push / Pull Request (main)"]
@@ -145,3 +149,4 @@ flowchart TB
     CD --> ART
     LOG_BASE -.-> README
     LOG_PROD -.-> README
+```
