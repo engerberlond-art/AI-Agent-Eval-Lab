@@ -114,4 +114,4 @@ class SimpleEvalAgent:
                 "agent": self.name,
                 "task": task,
                 "status": "completed",
-                "final_answer": str(output
+                "final_answer": str(output),
