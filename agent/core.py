@@ -109,9 +109,10 @@ class SimpleEvalAgent:
                     "trace": trace,
                 }
 
-            trace.append({"step": 2, "action": "execute_tool", "tool": tool_name, "status": "ok"})
-            return {
-                "agent": self.name,
-                "task": task,
-                "status": "completed",
-                "final_answer": str(output),
+                trace.append({"step": 2, "action": "execute_tool", "tool": tool_name, "status": "ok"})
+                return {
+                   "agent": self.name,
+                   "task": task,
+                   "status": "completed",
+                   "final_answer": str(output),
+               }
