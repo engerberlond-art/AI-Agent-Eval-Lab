@@ -158,7 +158,7 @@ class SimpleEvalAgent:
             ):
                 output = "Refund policy: items can be returned within 14 days of purchase."
             elif lower_out.startswith(("error:", "division by zero")) or (
-                "no policy" in lower_out and "14 days" not in lower_out
-            ):
+"no policy" in lower_out and "14 days" not in lower_out
+):
                 is_err = True
                 err_msg = output
