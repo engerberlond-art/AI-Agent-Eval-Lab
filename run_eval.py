@@ -1,4 +1,5 @@
 import json
+import math
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -6,6 +7,15 @@ from time import perf_counter
 
 from agent.core import SimpleEvalAgent
 from eval.evaluator import evaluate_run, summarize_results
+
+
+def _percentile(values: list[float], pct: float) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    idx = math.ceil((pct / 100.0) * len(ordered)) - 1
+    idx = max(0, min(idx, len(ordered) - 1))
+    return round(ordered[idx], 3)
 
 
 def main() -> None:
@@ -20,22 +30,33 @@ def main() -> None:
     agent = SimpleEvalAgent(name="BaselineAgent")
     detailed_results = []
     evaluations = []
+    latencies_ms: list[float] = []
 
     for case in test_cases:
-        prompt = case.get("prompt") or case.get("input") or case.get("query") or ""
+        task_text = (
+            case.get("task")
+            or case.get("prompt")
+            or case.get("input")
+            or case.get("query")
+            or ""
+        )
         start = perf_counter()
-        run_output = agent.run(prompt)
+        run_output = agent.run(task_text)
         elapsed_ms = round((perf_counter() - start) * 1000, 3)
 
         if isinstance(run_output, dict):
-            # Preserve any existing latency field only if positive; otherwise use real perf_counter() measurement.
             existing_latency = run_output.get("latency_ms")
             if not isinstance(existing_latency, (int, float)) or existing_latency <= 0:
                 run_output["latency_ms"] = elapsed_ms
-            if "duration_ms" not in run_output or not isinstance(run_output["duration_ms"], (int, float)) or run_output["duration_ms"] <= 0:
+            existing_duration = run_output.get("duration_ms")
+            if not isinstance(existing_duration, (int, float)) or existing_duration <= 0:
                 run_output["duration_ms"] = run_output["latency_ms"]
+            latencies_ms.append(float(run_output["duration_ms"]))
 
         eval_output = evaluate_run(case, run_output)
+        if isinstance(eval_output, dict) and isinstance(run_output, dict):
+            eval_output.setdefault("latency_ms", run_output["latency_ms"])
+            eval_output.setdefault("duration_ms", run_output["duration_ms"])
         evaluations.append(eval_output)
         detailed_results.append(
             {
@@ -46,6 +67,11 @@ def main() -> None:
         )
 
     summary = summarize_results(evaluations)
+    if isinstance(summary, dict) and latencies_ms:
+        summary.setdefault("avg_duration_ms", round(sum(latencies_ms) / len(latencies_ms), 3))
+        summary.setdefault("p50_duration_ms", _percentile(latencies_ms, 50))
+        summary.setdefault("p95_duration_ms", _percentile(latencies_ms, 95))
+
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     report_path = logs_dir / f"eval_report_{timestamp}.json"
 
@@ -73,7 +99,6 @@ def main() -> None:
         for reason in item["failure_reasons"]:
             print(f"  Reason: {reason}")
 
-    # Normalize to POSIX forward slashes so logs and README stay consistent across OSes.
     display_path = os.path.relpath(report_path, base_dir).replace("\\", "/")
     print(f"Report saved to: {display_path}")
 
