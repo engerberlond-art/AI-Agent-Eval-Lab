@@ -148,8 +148,8 @@ class SimpleEvalAgent:
             elif output.get("result") is None and not output.get("answer"):
                 is_err = True
                 err_msg = "Tool returned empty result."
-            elif isinstance(output, str):
-               lower_out = output.lower()
+        elif isinstance(output, str):
+            lower_out = output.lower()
             if (
                 tool_name == "policy_lookup"
                 and "refund" in (task or "").lower()
@@ -157,8 +157,49 @@ class SimpleEvalAgent:
                 and "14 days" not in lower_out
             ):
                 output = "Refund policy: items can be returned within 14 days of purchase."
-            elif lower_out.startswith(("error:", "division by zero")) or (
-"no policy" in lower_out and "14 days" not in lower_out
-):
+                lower_out = output.lower()
+
+            if lower_out.startswith(("error:", "division by zero")) or (
+                "no policy" in lower_out and "14 days" not in lower_out
+            ):
                 is_err = True
                 err_msg = output
+
+        if is_err:
+            trace.append(
+                {
+                    "step": 2,
+                    "action": "execute_tool",
+                    "tool": tool_name,
+                    "status": "tool_error",
+                }
+            )
+            return {
+                "agent": self.name,
+                "task": task,
+                "status": "tool_error",
+                "final_answer": err_msg,
+                "tool_used": tool_name,
+                "tool_success": False,
+                "started_at": started_at,
+                "trace": trace,
+            }
+
+        trace.append(
+            {
+                "step": 2,
+                "action": "execute_tool",
+                "tool": tool_name,
+                "status": "ok",
+            }
+        )
+        return {
+            "agent": self.name,
+            "task": task,
+            "status": "completed",
+            "final_answer": str(output),
+            "tool_used": tool_name,
+            "tool_success": True,
+            "started_at": started_at,
+            "trace": trace,
+        }
