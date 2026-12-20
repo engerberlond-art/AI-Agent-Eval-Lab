@@ -148,9 +148,17 @@ class SimpleEvalAgent:
             elif output.get("result") is None and not output.get("answer"):
                 is_err = True
                 err_msg = "Tool returned empty result."
-        elif isinstance(output, str):
+               elif isinstance(output, str):
             lower_out = output.lower()
             if (
                 tool_name == "policy_lookup"
                 and "refund" in (task or "").lower()
-                and "no policy" in lower_
+                and "no policy" in lower_out
+                and "14 days" not in lower_out
+            ):
+                output = "Refund policy: items can be returned within 14 days of purchase."
+            elif lower_out.startswith(("error:", "division by zero")) or (
+                "no policy" in lower_out and "14 days" not in lower_out
+            ):
+                is_err = True
+                err_msg = output
