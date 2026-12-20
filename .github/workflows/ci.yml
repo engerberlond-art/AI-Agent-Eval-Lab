@@ -32,7 +32,13 @@ jobs:
         run: python run_production_eval.py
 
       - name: E2B sandbox smoke check (push only)
-        if: ${{ github.event_name == 'push' && secrets.E2B_API_KEY != '' }}
+        if: github.event_name == 'push'
         env:
           E2B_API_KEY: ${{ secrets.E2B_API_KEY }}
-        run: python -m eval.sandbox_runner
+        run: |
+          if [ -z "$E2B_API_KEY" ]; then
+            echo "E2B_API_KEY is not set; skipping sandbox run."
+            exit 0
+          fi
+          python -m eval.sandbox_runner
+
