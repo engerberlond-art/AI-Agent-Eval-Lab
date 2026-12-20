@@ -141,7 +141,7 @@ class SimpleEvalAgent:
             elif output.get("result") is None and not output.get("answer"):
                 is_err = True
                 
-      elif isinstance(output, str) and (output.lower().startswith(("error:", "division by zero")) or ("no policy" in output.lower() and "14 days" not in output.lower())):
+            elif isinstance(output, str) and (output.lower().startswith(("error:", "division by zero")) or ("no policy" in output.lower() and "14 days" not in output.lower())):
 
             is_err = True
             err_msg = output
