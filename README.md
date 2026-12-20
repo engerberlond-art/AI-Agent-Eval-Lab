@@ -90,3 +90,58 @@ To test client-specific cases, open `eval/production_scenarios.json`, append a n
 ```bash
 python run_production_eval.py
 ```
+flowchart TB
+    subgraph CI_CD["CI/CD & Secrets (.github/workflows/)"]
+        PUSH["Push / Pull Request (main)"]
+        CI["ci.yml (CI #8)<br/>checkout@v6 · setup-python@v6"]
+        SECRET["GitHub Secrets<br/>E2B_API_KEY"]
+        CD["cd.yml (CD #7)<br/>workflow_run · Artifacts"]
+        PUSH --> CI
+        SECRET -.-> CI
+        CI -->|on success| CD
+    end
+
+    subgraph INPUTS["Inputs & Scenarios (eval/)"]
+        TC["eval/test_cases.json<br/>8 cases (happy · edge · ambiguous)"]
+        PS["eval/production_scenarios.json<br/>RBAC · Faults · SLA"]
+    end
+
+    subgraph RUNNERS["Orchestrators & Agent"]
+        RUN_BASE["run_eval.py<br/>Baseline Runner"]
+        RUN_PROD["run_production_eval.py<br/>Production Simulation"]
+        CORE["agent/core.py<br/>SimpleEvalAgent"]
+        TOOLS["agent/tools.py<br/>calculator · policy_lookup"]
+        SANDBOX["agent/sandbox_runner.py<br/>E2B Sandbox"]
+    end
+
+    subgraph EVAL["Evaluation & Metrics"]
+        EVALUATOR["eval/evaluator.py<br/>Scoring & Diff"]
+        METRICS["Pass Rate · avg / p50 / p95 · duration_ms"]
+    end
+
+    subgraph OUTPUTS["Reports & Documentation"]
+        LOG_BASE["logs/eval_report_*.json"]
+        LOG_PROD["eval/production_report.json"]
+        ART["CD Artifacts (eval-reports-*)"]
+        README["README.md + assets/eval_flow.svg"]
+    end
+
+    CI --> RUN_BASE
+    CI --> RUN_PROD
+    CI --> SANDBOX
+    TC --> RUN_BASE
+    PS --> RUN_PROD
+    RUN_BASE --> CORE
+    RUN_PROD --> CORE
+    CORE --> TOOLS
+    CORE -.-> SANDBOX
+    RUN_BASE --> EVALUATOR
+    RUN_PROD --> EVALUATOR
+    EVALUATOR --> METRICS
+    METRICS --> LOG_BASE
+    METRICS --> LOG_PROD
+    LOG_BASE --> CD
+    LOG_PROD --> CD
+    CD --> ART
+    LOG_BASE -.-> README
+    LOG_PROD -.-> README
