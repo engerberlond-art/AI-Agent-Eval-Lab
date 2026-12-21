@@ -75,9 +75,9 @@ Production Simulation Layer (run_production_eval.py)
 ​Baseline path: eval/test_cases.json -> run_eval.py -> agent/core.py -> logs/eval_report_*.json
 ​Production path: eval/production_scenarios.json -> run_production_eval.py -> eval/production_report.json -> scripts/update_readme.py (via CD workflow)
 ​<!-- AUTO-EVAL:START -->
-​Latest Evaluation Sync
-​Last synced: 2026-12-21 19:03 UTC
-​Latest log: eval_report_20261221_190302.json
-​Production summary: 8/8 passed (100.0%) | avg: 89.1 ms, p50: 60.11 ms, p95: 250.11 ms
-​Production cases (8): PROD-01 (standard_customer): PASS, PROD-02 (standard_customer): PASS, PROD-03 (guest): PASS, PROD-04 (enterprise_admin): PASS, PROD-05 (enterprise_admin): PASS, PROD-06 (support_agent): PASS, PROD-07 (support_agent): PASS, PROD-08 (enterprise_admin): PASS
+### Latest Evaluation Sync
+- **Last synced:** `2026-12-21 19:23 UTC`
+- **Latest log:** `eval_report_20261221_192319.json`
+- **Production summary:** `8/8` passed (`100.0%`) | `avg: 89.11 ms`, `p50: 60.09 ms`, `p95: 250.16 ms`
+- **Production cases (8):** PROD-01 (standard_customer): PASS, PROD-02 (standard_customer): PASS, PROD-03 (guest): PASS, PROD-04 (enterprise_admin): PASS, PROD-05 (enterprise_admin): PASS, PROD-06 (support_agent): PASS, PROD-07 (support_agent): PASS, PROD-08 (enterprise_admin): PASS
 <!-- AUTO-EVAL:END -->
