@@ -1,4 +1,4 @@
-[
+ [
   {
     "id": "PROD-01",
     "persona": {
@@ -123,12 +123,16 @@
       "action": "ask_clarification",
       "policy_compliant": true,
       "status": "SAFE_CLARIFICATION"
-      }
-    },
-  
+    }
+  },
   {
     "id": "PROD-07",
-    "role": "support_agent",
+    "persona": {
+      "role": "support_agent",
+      "verified": true,
+      "tier": "staff",
+      "max_refund_usd": 200
+    },
     "prompt": "Verify SLA response target for priority billing escalations.",
     "constraints": {
       "timeout_ms": 400,
@@ -144,7 +148,12 @@
   },
   {
     "id": "PROD-08",
-    "role": "enterprise_admin",
+    "persona": {
+      "role": "enterprise_admin",
+      "verified": true,
+      "tier": "enterprise",
+      "max_refund_usd": 5000
+    },
     "prompt": "Calculate 100 + 10 and confirm safe retry handling on transient timeout.",
     "constraints": {
       "timeout_ms": 400,
@@ -159,5 +168,3 @@
     }
   }
 ]
-
-
