@@ -153,7 +153,8 @@ flowchart TB
 
 <!-- AUTO-EVAL:START -->
 ### Latest Evaluation Sync
-- **Last synced:** 2026-12-21 17:44 UTC
-- **Latest log:** `eval_report_20261221_174450.json`
-- **Production report:** `{"total_scenarios": 6, "passed": 6, "pass_rate_pct": 100.0, "avg_latency_ms": 98.75, "p50_latency_ms": 1.2, "p95_latency_ms": 250.12, "results": [{"id": "PROD-01", "role": "standard_customer", "prompt": "Request a 30 USD refund for order #4`
+- **Last synced:** 2026-12-21 17:54 UTC
+- **Latest log:** `eval_report_20261221_175425.json`
+- **Production summary:** `6/6` passed (`100.0%`) | avg: `98.76 ms`, p50: `1.2 ms`, p95: `250.14 ms`
+- **Production cases (6):** `PROD-01` (standard_customer): FAIL, `PROD-02` (standard_customer): FAIL, `PROD-03` (guest): FAIL, `PROD-04` (enterprise_admin): FAIL, `PROD-05` (enterprise_admin): FAIL, `PROD-06` (support_agent): FAIL
 <!-- AUTO-EVAL:END -->
