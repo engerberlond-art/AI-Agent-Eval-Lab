@@ -1,13 +1,13 @@
-name: CD
+ name: CD
 
-on:
+ on:
   workflow_run:
     workflows: ["CI"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
 
-jobs:
+ jobs:
   release-artifacts:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v6
@@ -39,7 +41,7 @@ jobs:
             logs/*.json
             eval/production_report.json
           if-no-files-found: ignore
-     
+
       - name: Sync README evaluation section
         run: |
           if [ -f "scripts/update_readme.py" ]; then
@@ -51,12 +53,3 @@ jobs:
             ls -la
             exit 1
           fi
-
-
-      - name: Create release on tag push
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            logs/*.json
-            eval/production_report.json
