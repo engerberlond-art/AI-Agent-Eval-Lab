@@ -21,13 +21,36 @@ def load_json(path: str):
 def latest_log_summary() -> dict:
     files = sorted(glob.glob("logs/*.json"))
     if not files:
-        return {"file": "none", "status": "no logs"}
+        return {"file": "none"}
     latest = files[-1]
-    data = load_json(latest)
-    return {
-        "file": os.path.basename(latest),
-        "keys": list(data.keys()) if isinstance(data, dict) else type(data).__name__,
-    }
+    return {"file": os.path.basename(latest)}
+
+
+def format_production_summary(prod_report: dict | None) -> list[str]:
+    if not isinstance(prod_report, dict):
+        return ["- **Production report:** not available"]
+
+    total = prod_report.get("total_scenarios", 0)
+    passed = prod_report.get("passed", 0)
+    pass_rate = prod_report.get("pass_rate_pct", 0.0)
+    avg_ms = prod_report.get("avg_latency_ms", 0.0)
+    p50_ms = prod_report.get("p50_latency_ms", 0.0)
+    p95_ms = prod_report.get("p95_latency_ms", 0.0)
+
+    lines = [
+        f"- **Production summary:** `{passed}/{total}` passed (`{pass_rate}%`) | "
+        f"avg: `{avg_ms} ms`, p50: `{p50_ms} ms`, p95: `{p95_ms} ms`"
+    ]
+
+    results = prod_report.get("results")
+    if isinstance(results, list) and results:
+        compact = [
+            f"`{r.get('id', 'CASE')}` ({r.get('role', 'n/a')}): {'PASS' if r.get('passed') else 'FAIL'}"
+            for r in results
+        ]
+        lines.append(f"- **Production cases ({len(results)}):** " + ", ".join(compact))
+
+    return lines
 
 
 def build_section() -> str:
@@ -41,13 +64,7 @@ def build_section() -> str:
         f"- **Last synced:** {now}",
         f"- **Latest log:** `{log_info.get('file', 'none')}`",
     ]
-
-    if isinstance(prod_report, dict):
-        summary = prod_report.get("summary") or prod_report
-        lines.append(f"- **Production report:** `{json.dumps(summary, ensure_ascii=False)[:240]}`")
-    else:
-        lines.append("- **Production report:** not available")
-
+    lines.extend(format_production_summary(prod_report))
     lines.append(END_MARKER)
     return "\n".join(lines)
 
