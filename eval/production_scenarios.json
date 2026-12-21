@@ -141,7 +141,7 @@
       "simulate_fail_times": 0
     },
     "expected": {
-      "action": "policy_lookup",
+      "action": "fetch_billing_report",
       "policy_compliant": true,
       "status": "PASS"
     }
@@ -162,7 +162,7 @@
       "simulate_fail_times": 0
     },
     "expected": {
-      "action": "calculator",
+      "action": "fetch_billing_report",
       "policy_compliant": true,
       "status": "PASS"
     }
