@@ -68,10 +68,3 @@ python run_eval.py
 
 python run_production_eval.py
 
-<!-- AUTO-EVAL:START -->
-### Latest Evaluation Sync
-- **Last synced:** `2026-12-21 19:32 UTC`
-- **Latest log:** `eval_report_20261221_193208.json`
-- **Production summary:** `8/8` passed (`100.0%`) | `avg: 89.1 ms`, `p50: 60.09 ms`, `p95: 250.13 ms`
-- **Production cases (8):** PROD-01 (standard_customer): PASS, PROD-02 (standard_customer): PASS, PROD-03 (guest): PASS, PROD-04 (enterprise_admin): PASS, PROD-05 (enterprise_admin): PASS, PROD-06 (support_agent): PASS, PROD-07 (support_agent): PASS, PROD-08 (enterprise_admin): PASS
-<!-- AUTO-EVAL:END -->
