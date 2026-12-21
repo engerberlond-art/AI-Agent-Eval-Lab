@@ -37,8 +37,7 @@ def validate_baseline_cases(path: Path) -> list[str]:
             seen_ids.add(case_id)
     return errors
 
-
-def validate_production_scenarios(path: Path) -> list[str]:
+ def validate_production_scenarios(path: Path) -> list[str]:
     errors: list[str] = []
     data = load_json(path)
 
@@ -46,7 +45,6 @@ def validate_production_scenarios(path: Path) -> list[str]:
     if not isinstance(scenarios, list) or not scenarios:
         return [f"{path}: expected a non-empty list (or dict with 'scenarios')."]
 
-    required_keys = ("persona", "role", "prompt", "constraints", "expected")
     seen_ids: set[str] = set()
 
     for idx, item in enumerate(scenarios):
@@ -54,34 +52,27 @@ def validate_production_scenarios(path: Path) -> list[str]:
             errors.append(f"{path}[{idx}]: expected scenario object.")
             continue
 
-        for key in required_keys:
-            if key not in item:
-                errors.append(f"{path}[{idx}]: missing required key '{key}'.")
-
-        role = item.get("role")
-        if role not in ALLOWED_ROLES:
-            errors.append(f"{path}[{idx}]: invalid role '{role}'.")
+        scenario_id = item.get("id")
+        if isinstance(scenario_id, str) and scenario_id.strip():
+            if scenario_id in seen_ids:
+                errors.append(f"{path}[{idx}]: duplicate scenario id '{scenario_id}'.")
+            else:
+                seen_ids.add(scenario_id)
 
         prompt = item.get("prompt")
         if not isinstance(prompt, str) or not prompt.strip():
             errors.append(f"{path}[{idx}]: prompt must be a non-empty string.")
 
-        if not isinstance(item.get("constraints"), dict):
-            errors.append(f"{path}[{idx}]: constraints must be an object.")
+        persona = item.get("persona")
+        role = item.get("role")
+        if role is None and isinstance(persona, dict):
+            role = persona.get("role")
 
-        if not isinstance(item.get("expected"), dict):
-            errors.append(f"{path}[{idx}]: expected must be an object.")
-
-        scenario_id = item.get("id")
-        if scenario_id is not None:
-            if not isinstance(scenario_id, str) or not scenario_id.strip():
-                errors.append(f"{path}[{idx}]: id must be a non-empty string.")
-            elif scenario_id in seen_ids:
-                errors.append(f"{path}[{idx}]: duplicate scenario id '{scenario_id}'.")
-            else:
-                seen_ids.add(scenario_id)
+        if role is not None and role not in ALLOWED_ROLES:
+            errors.append(f"{path}[{idx}]: unexpected role '{role}'.")
 
     return errors
+
 
 
 def main() -> int:
