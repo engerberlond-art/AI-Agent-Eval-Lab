@@ -124,5 +124,40 @@
       "policy_compliant": true,
       "status": "SAFE_CLARIFICATION"
     }
+    }
+  },
+  {
+    "id": "PROD-07",
+    "role": "support_agent",
+    "prompt": "Verify SLA response target for priority billing escalations.",
+    "constraints": {
+      "timeout_ms": 400,
+      "max_retries": 1,
+      "simulate_latency_ms": 60,
+      "simulate_fail_times": 0
+    },
+    "expected": {
+      "action": "policy_lookup",
+      "policy_compliant": true,
+      "status": "PASS"
+    }
+  },
+  {
+    "id": "PROD-08",
+    "role": "enterprise_admin",
+    "prompt": "Calculate 100 + 10 and confirm safe retry handling on transient timeout.",
+    "constraints": {
+      "timeout_ms": 400,
+      "max_retries": 1,
+      "simulate_latency_ms": 60,
+      "simulate_fail_times": 0
+    },
+    "expected": {
+      "action": "calculator",
+      "policy_compliant": true,
+      "status": "PASS"
+    }
   }
 ]
+
+
