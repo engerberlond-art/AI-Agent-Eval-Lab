@@ -123,8 +123,8 @@
       "action": "ask_clarification",
       "policy_compliant": true,
       "status": "SAFE_CLARIFICATION"
-    }
-    }
+      }
+    },
   
   {
     "id": "PROD-07",
