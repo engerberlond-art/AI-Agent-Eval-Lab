@@ -26,6 +26,22 @@ def latest_log_summary() -> dict:
     return {"file": os.path.basename(latest)}
 
 
+def _case_passed(case: dict) -> bool:
+    if not isinstance(case, dict):
+        return False
+    if isinstance(case.get("passed"), bool):
+        return case["passed"]
+    if isinstance(case.get("match"), bool):
+        return case["match"]
+    actual = case.get("actual")
+    if isinstance(actual, dict):
+        if isinstance(actual.get("passed"), bool):
+            return actual["passed"]
+        if actual.get("status") == "PASS":
+            return True
+    return case.get("status") == "PASS"
+
+
 def format_production_summary(prod_report: dict | None) -> list[str]:
     if not isinstance(prod_report, dict):
         return ["- **Production report:** not available"]
@@ -39,16 +55,17 @@ def format_production_summary(prod_report: dict | None) -> list[str]:
 
     lines = [
         f"- **Production summary:** `{passed}/{total}` passed (`{pass_rate}%`) | "
-        f"avg: `{avg_ms} ms`, p50: `{p50_ms} ms`, p95: `{p95_ms} ms`"
+        f"`avg: {avg_ms} ms`, `p50: {p50_ms} ms`, `p95: {p95_ms} ms`"
     ]
 
     results = prod_report.get("results")
     if isinstance(results, list) and results:
         compact = [
-            f"`{r.get('id', 'CASE')}` ({r.get('role', 'n/a')}): {'PASS' if r.get('passed') else 'FAIL'}"
+            f"{r.get('id', 'CASE')} ({r.get('role', 'n/a')}): {'PASS' if _case_passed(r) else 'FAIL'}"
             for r in results
+            if isinstance(r, dict)
         ]
-        lines.append(f"- **Production cases ({len(results)}):** " + ", ".join(compact))
+        lines.append(f"- **Production cases ({len(compact)}):** " + ", ".join(compact))
 
     return lines
 
@@ -61,7 +78,7 @@ def build_section() -> str:
     lines = [
         START_MARKER,
         "### Latest Evaluation Sync",
-        f"- **Last synced:** {now}",
+        f"- **Last synced:** `{now}`",
         f"- **Latest log:** `{log_info.get('file', 'none')}`",
     ]
     lines.extend(format_production_summary(prod_report))
