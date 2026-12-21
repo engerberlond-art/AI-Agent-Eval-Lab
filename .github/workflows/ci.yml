@@ -21,6 +21,9 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt
+        
+      - name: Validate JSON schemas and syntax
+        run: python scripts/validate_json.py
 
       - name: Syntax check
         run: python -m py_compile run_eval.py run_production_eval.py eval/sandbox_runner.py
