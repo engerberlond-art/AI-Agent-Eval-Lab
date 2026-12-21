@@ -150,3 +150,10 @@ flowchart TB
     LOG_BASE -.-> README
     LOG_PROD -.-> README
 ```
+
+<!-- AUTO-EVAL:START -->
+### Latest Evaluation Sync
+- **Last synced:** 2026-12-21 17:44 UTC
+- **Latest log:** `eval_report_20261221_174450.json`
+- **Production report:** `{"total_scenarios": 6, "passed": 6, "pass_rate_pct": 100.0, "avg_latency_ms": 98.75, "p50_latency_ms": 1.2, "p95_latency_ms": 250.12, "results": [{"id": "PROD-01", "role": "standard_customer", "prompt": "Request a 30 USD refund for order #4`
+<!-- AUTO-EVAL:END -->
