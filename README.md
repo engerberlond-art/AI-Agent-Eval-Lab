@@ -5,7 +5,7 @@
 ![Simulation 8/8 Passed](https://img.shields.io/badge/Simulation-8%2F8%20Passed-2ea44f)
 ![CI/CD Automated](https://img.shields.io/badge/CI%2FCD-Automated-0969da)
 ![Reports JSON Traceable](https://img.shields.io/badge/Reports-JSON%20Traceable-6e7781)
-
+![AI Agent Evaluation Pipeline](assets/eval_flow.svg)
 > [!IMPORTANT]
 > **Dual-Track Architecture:** Baseline routing checks (`run_eval.py`) and production RBAC/SLA simulations (`run_production_eval.py`) are documented and reported separately to prevent stale-snapshot confusion.
 
