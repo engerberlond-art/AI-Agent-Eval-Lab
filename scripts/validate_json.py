@@ -37,7 +37,7 @@ def validate_baseline_cases(path: Path) -> list[str]:
             seen_ids.add(case_id)
     return errors
 
- def validate_production_scenarios(path: Path) -> list[str]:
+def validate_production_scenarios(path: Path) -> list[str]:
     errors: list[str] = []
     data = load_json(path)
 
