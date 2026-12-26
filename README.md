@@ -22,7 +22,7 @@
 - **Latency Instrumentation:** Measures per-task execution time (`duration_ms`) in `agent/core.py` and aggregates average latency (`Avg Latency`) in `run_eval.py`.
 - **Automated Regression & Improvement Detection:** Compares the current run against the latest report in `logs/` to flag `[REGRESSION ALERT]` or `[IMPROVEMENT]`.
 - **Auditable JSON Reports:** Saves timestamped run artifacts under `logs/eval_report_<timestamp>.json`.
-
+- **Sandboxed Execution (Optional):** Supports isolated code execution via `e2b-code-interpreter` (requires `E2B_API_KEY`).
 ## Test Suite Coverage (Baseline — `run_eval.py` / `eval/test_cases.json`)
 
 > [!NOTE]
